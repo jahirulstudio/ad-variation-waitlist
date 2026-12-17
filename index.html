@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="A production system for freelance and remote Photoshop designers who build static ads for e-commerce and social. Join the waitlist by 19 December 2026. No payment is taken today." />
+<link rel="icon" href="data:," />
+<title>Ad Variation System Waitlist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#fbfbf9; --surface:#ffffff; --ink:#14161a; --muted:#5b6068;
+    --line:#e3e3dd; --accent:#1d4ed8; --accent-soft:#e8eefc;
+    --card:#f2f2ec;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101114; --surface:#17181c; --ink:#f2f2ee; --muted:#a7abb3;
+      --line:#2a2b30; --accent:#7aa2ff; --accent-soft:#1c2745;
+      --card:#1d1e23;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size:17px; line-height:1.62;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  main{max-width:760px; margin:0 auto; padding:56px 22px 40px}
+  h1{font-size:clamp(38px,7.5vw,58px); line-height:1.06; letter-spacing:-.02em; margin:0 0 20px; font-weight:700}
+  h2{font-size:26px; line-height:1.2; letter-spacing:-.01em; margin:0 0 14px; font-weight:700}
+  p{margin:0 0 16px}
+  .sub{font-size:20px; line-height:1.5; color:var(--muted); margin-bottom:26px}
+  .framing{
+    background:var(--accent-soft); border-radius:14px; padding:18px 20px;
+    font-size:16px; margin:0 0 18px;
+  }
+  .cta-row{display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:22px 0 8px}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center;
+    min-height:48px; padding:12px 26px; border-radius:999px; border:0;
+    background:var(--accent); color:#fff; font:inherit; font-weight:600;
+    text-decoration:none; cursor:pointer;
+  }
+  @media (prefers-color-scheme: dark){ .btn{color:#0b1020} }
+  .btn:hover{filter:brightness(1.08)}
+  .btn:focus-visible, a:focus-visible, input:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+  .price-note{color:var(--muted); font-size:15px}
+  section{padding:44px 0 6px; border-top:1px solid var(--line); margin-top:44px}
+  section:first-of-type{border-top:0; margin-top:0}
+  .lede{font-size:19px}
+  .punch{font-weight:700; font-size:19px}
+
+  /* Five variation cards motif */
+  .cards{display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin:34px 0 10px}
+  .adcard{
+    aspect-ratio:4/5; border-radius:10px; background:var(--card);
+    border:1px solid var(--line); padding:10px; display:flex; flex-direction:column; gap:7px;
+    overflow:hidden;
+  }
+  .adcard .bar{height:8px; border-radius:4px; background:var(--muted); opacity:.45}
+  .adcard .bar.short{width:55%}
+  .adcard .bar.accent{background:var(--accent); opacity:1}
+  .adcard .blob{border-radius:8px; background:var(--accent); opacity:.85; flex:1; min-height:18px}
+  .adcard .blob.round{border-radius:50%; aspect-ratio:1; flex:none; width:72%; margin:auto}
+  .adcard .blob.soft{opacity:.3}
+  .adcard .tag{font-size:10.5px; line-height:1.3; font-weight:600; color:var(--muted); letter-spacing:.01em}
+  .cards-caption{color:var(--muted); font-size:14px; margin-bottom:0}
+  @media (max-width:560px){
+    .cards{grid-template-columns:repeat(5,1fr); gap:6px}
+    .adcard{padding:6px; gap:5px; border-radius:7px}
+    .adcard .tag{display:none}
+    .adcard .bar{height:6px}
+  }
+
+  ol.chapters{margin:0 0 18px; padding:0; list-style:none; counter-reset:ch}
+  ol.chapters li{
+    counter-increment:ch; display:flex; gap:16px; align-items:baseline;
+    padding:13px 2px; border-bottom:1px solid var(--line); font-size:17px;
+  }
+  ol.chapters li::before{
+    content:counter(ch, decimal-leading-zero);
+    font-weight:700; color:var(--accent); font-size:15px; min-width:28px;
+  }
+  .assets{color:var(--muted)}
+
+  /* Layer group bars motif */
+  .layers{margin:24px 0 6px; display:grid; gap:8px}
+  .layer{
+    display:flex; justify-content:space-between; align-items:center; gap:14px;
+    background:var(--surface); border:1px solid var(--line); border-radius:10px;
+    padding:12px 16px; font-size:15px;
+  }
+  .layer .name{font-weight:600}
+  .layer .state{color:var(--muted); font-size:13.5px; white-space:nowrap}
+  .layer .swatch{width:12px; height:12px; border-radius:3px; background:var(--accent); flex:none}
+  .layer .swatch.s2{opacity:.55} .layer .swatch.s3{opacity:.25}
+  .layer .left{display:flex; align-items:center; gap:12px; min-width:0}
+
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:28px}
+  @media (max-width:640px){ .two-col{grid-template-columns:1fr; gap:6px} }
+  .two-col h2{font-size:21px}
+  ul.plain{margin:0; padding-left:20px}
+  ul.plain li{margin-bottom:9px}
+
+  .price-line{font-size:21px; line-height:1.45}
+  .price-line .was{color:var(--muted)}
+  .price-line .now{color:var(--accent); font-weight:700}
+
+  form{margin-top:8px}
+  fieldset{border:0; margin:0 0 26px; padding:0}
+  legend, label.q{font-weight:600; font-size:16.5px; display:block; margin-bottom:12px; padding:0}
+  .opt{
+    display:flex; align-items:center; gap:12px; min-height:48px;
+    background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    padding:11px 16px; margin-bottom:9px; cursor:pointer; font-size:16px;
+  }
+  .opt:hover{border-color:var(--accent)}
+  .opt input{width:20px; height:20px; accent-color:var(--accent); flex:none; margin:0}
+  .opt:has(input:checked){border-color:var(--accent); background:var(--accent-soft)}
+  input[type="email"], input[type="text"]{
+    width:100%; min-height:52px; padding:13px 16px; font:inherit; font-size:16.5px;
+    color:var(--ink); background:var(--surface);
+    border:1px solid var(--line); border-radius:12px;
+  }
+  input[type="email"]:focus, input[type="text"]:focus{border-color:var(--accent); outline:3px solid var(--accent-soft)}
+  .privacy{color:var(--muted); font-size:15px; margin-top:14px}
+  .fallback{color:var(--muted); font-size:14.5px; margin-top:8px}
+  .fallback a{color:var(--accent); padding:6px 0; display:inline-block}
+  .form-error{display:none; color:#b3261e; font-weight:600; margin-top:12px}
+  @media (prefers-color-scheme: dark){ .form-error{color:#ff9d94} }
+
+  #thankyou{display:none}
+  #thankyou.show{display:block}
+  .outline{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:22px 24px; margin:22px 0}
+  .outline h3{margin:0 0 12px; font-size:18px}
+  .outline ul{margin:0; padding-left:20px}
+  .outline li{margin-bottom:8px}
+  .pain-row{display:grid; gap:12px; margin-top:14px}
+  .pain-row .btn{justify-self:start}
+  .confirm{display:none; font-weight:600; color:var(--accent); margin-top:14px}
+  .confirm.show{display:block}
+
+  details{border-bottom:1px solid var(--line); padding:4px 0}
+  summary{
+    cursor:pointer; font-weight:600; font-size:16.5px; min-height:48px;
+    display:flex; align-items:center; padding:10px 2px; list-style:none;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+"; margin-left:auto; color:var(--accent); font-size:22px; font-weight:400; padding-left:16px}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--muted); padding:0 2px 14px; margin:0}
+
+  footer{
+    border-top:1px solid var(--line); margin-top:52px; padding:26px 0 10px;
+    color:var(--muted); font-size:15px;
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <header>
+    <h1>Stop exporting the same ad five times.</h1>
+    <p class="sub">A production system for freelance and remote Photoshop designers who build static ads for e-commerce and social. Take one approved hero layout and build five variations that actually look and feel different, without rebuilding the file five times.</p>
+    <p class="framing">This product is being decided now. Join the waitlist by 19 December 2026 and your answers decide whether it gets built, and in what form. No payment is taken today. You get the sample chapter outline right after signup.</p>
+
+    <div class="cards" aria-hidden="true">
+      <div class="adcard"><div class="bar accent short"></div><div class="blob"></div><div class="bar"></div><div class="tag">Product-first</div></div>
+      <div class="adcard"><div class="bar"></div><div class="bar short"></div><div class="blob soft"></div><div class="tag">Problem and moment</div></div>
+      <div class="adcard"><div class="blob round"></div><div class="bar short"></div><div class="bar"></div><div class="tag">Detail and proof</div></div>
+      <div class="adcard"><div class="bar accent"></div><div class="bar accent short"></div><div class="blob soft"></div><div class="tag">Offer-led</div></div>
+      <div class="adcard"><div class="blob soft"></div><div class="bar"></div><div class="bar short"></div><div class="tag">Range</div></div>
+    </div>
+    <p class="cards-caption">One hero. Five variations. Five different questions.</p>
+
+    <div class="cta-row">
+      <a class="btn" href="#join">Join the waitlist</a>
+      <span class="price-note">Waitlist launch price $29. Regular price $39. No payment today.</span>
+    </div>
+  </header>
+
+  <section aria-labelledby="problem-h">
+    <h2 id="problem-h">The problem</h2>
+    <p class="lede">Your client approves the hero. Then the message arrives: "Now give me five variations for testing."</p>
+    <p>So you change the background color. Move the headline. Flip the product. Export five files.</p>
+    <p>If all five ask the same question, the test teaches you almost nothing, no matter how different they look. The designs were not five variations. They were one ad wearing five costumes.</p>
+    <p class="punch">A variation is not a new look. A variation is a new question.</p>
+  </section>
+
+  <section aria-labelledby="inside-h">
+    <h2 id="inside-h">What is inside</h2>
+    <ol class="chapters">
+      <li>The Variation Trap: why five "different" ads test nothing</li>
+      <li>Read the Hero First: the hierarchy teardown sheet</li>
+      <li>Angle Before Layout: the angle matrix</li>
+      <li>One Hero, Five Variations: the production build</li>
+      <li>The Photoshop File System: layers, Smart Objects, naming</li>
+      <li>Test-Ready Delivery: export, sizes, handoff</li>
+      <li>Presenting the Set: feedback without killing the test</li>
+    </ol>
+    <p>Seven chapters, each built around one part of the variation job, from reading the hero to presenting the set.</p>
+    <p class="assets">Plus printable assets: hierarchy teardown sheet, angle matrix grid, production checklist, naming convention card.</p>
+  </section>
+
+  <section aria-labelledby="demo-h">
+    <h2 id="demo-h">The demo files (included)</h2>
+    <p>The book ships with layered PSD files you can open and reuse: one fictional product hero and its five variations, built from a single master file. Product-first, problem and moment, detail and proof, offer-led, and range. Each variation carries a one-line test question, so you can see exactly what changed and why.</p>
+    <p>The master is 4:5, with 1:1 and 9:16 derivations included. The file system from Chapter 5 is already applied: locked fixed group, flexible Smart Object groups, export-only guides.</p>
+    <div class="layers" aria-hidden="true">
+      <div class="layer"><span class="left"><span class="swatch"></span><span class="name">Fixed group</span></span><span class="state">Locked</span></div>
+      <div class="layer"><span class="left"><span class="swatch s2"></span><span class="name">Flexible groups</span></span><span class="state">Smart Objects</span></div>
+      <div class="layer"><span class="left"><span class="swatch s3"></span><span class="name">Guides</span></span><span class="state">Export only</span></div>
+    </div>
+    <p>These are purpose-built demo files, made for this product. No client files, no third-party brand names.</p>
+  </section>
+
+  <section aria-labelledby="proof-h">
+    <h2 id="proof-h">Proof, stated honestly</h2>
+    <p>The thinking in this system comes from real campaign work. Surreal Winter, a five-poster surreal campaign set, was featured by the Behance team and published as a campaign on Ads of the World. The book reads that set poster by poster: five posters, five different questions, one concept family.</p>
+    <p>One honest limit, stated in the book itself: those five posters are five different product heroes, not five variations of one hero. They prove the angle thinking. The one-hero production build is proved by the demo files above, which is why they are included.</p>
+    <p class="punch">No sales numbers. No CTR or ROAS claims.</p>
+    <p>This is a design production system, not a performance guarantee.</p>
+  </section>
+
+  <section aria-label="Who this is for and who it is not for">
+    <div class="two-col">
+      <div>
+        <h2>Who this is for</h2>
+        <ul class="plain">
+          <li>Freelance and remote designers building static ads in Photoshop.</li>
+          <li>Designers whose clients or media buyers ask for fresh variations every week.</li>
+          <li>Anyone tired of rebuilding the same layout for every size and angle.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Who this is not for</h2>
+        <ul class="plain">
+          <li>Media buyers. This book does not teach Ads Manager, budgets, or kill and scale decisions.</li>
+          <li>Template hunters: If you want a pack of ready templates, this is not that.</li>
+          <li>Figma or Canva users. The files are Photoshop PSDs. If your workflow is Figma, this product is not built for you, and the waitlist form below will tell us if we should build that version later.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="price-h">
+    <h2 id="price-h">Price</h2>
+    <p class="price-line"><span class="was">Regular price $39.</span> Waitlist launch price <span class="now">$29</span> for the first release window, PSD demo files included.</p>
+    <p>The price covers the system and the layered PSD demo files together, not a template pack.</p>
+    <p>Join the waitlist and tell us how you work today. Your answers decide whether this gets built, and in what form. Waitlist members hear first, and the $29 launch price is held for them.</p>
+  </section>
+
+  <section id="join" aria-labelledby="join-h">
+    <div id="form-view">
+      <h2 id="join-h">Join the waitlist</h2>
+      <p class="framing">This product is being decided now. Join the waitlist by 19 December 2026 and your answers decide whether it gets built, and in what form. No payment is taken today. You get the sample chapter outline right after signup.</p>
+
+      <form id="waitlist-form" novalidate>
+        <fieldset>
+          <label class="q" for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required placeholder="you@example.com" />
+        </fieldset>
+
+        <fieldset>
+          <legend>Your main tool for static ads</legend>
+          <label class="opt"><input type="radio" name="tool" value="Photoshop" required /> Photoshop</label>
+          <label class="opt"><input type="radio" name="tool" value="Figma" /> Figma</label>
+          <label class="opt"><input type="radio" name="tool" value="Canva" /> Canva</label>
+          <label class="opt"><input type="radio" name="tool" value="Illustrator" /> Illustrator</label>
+          <label class="opt"><input type="radio" name="tool" value="Other" /> Other</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your role</legend>
+          <label class="opt"><input type="radio" name="role" value="Freelance designer" required /> Freelance designer</label>
+          <label class="opt"><input type="radio" name="role" value="In-house designer" /> In-house designer</label>
+          <label class="opt"><input type="radio" name="role" value="Agency designer" /> Agency designer</label>
+          <label class="opt"><input type="radio" name="role" value="Student" /> Student</label>
+          <label class="opt"><input type="radio" name="role" value="Other" /> Other</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>In the last 30 days, how many times did a client or media buyer ask you for ad variations?</legend>
+          <label class="opt"><input type="radio" name="frequency" value="0" required /> 0</label>
+          <label class="opt"><input type="radio" name="frequency" value="1-2" /> 1-2</label>
+          <label class="opt"><input type="radio" name="frequency" value="3-5" /> 3-5</label>
+          <label class="opt"><input type="radio" name="frequency" value="6 or more" /> 6 or more</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>At the $29 launch price with the PSD demo files included, which fits you best?</legend>
+          <label class="opt"><input type="radio" name="price" value="I would pre-order if it is fully refundable before delivery" required /> I would pre-order if it is fully refundable before delivery</label>
+          <label class="opt"><input type="radio" name="price" value="I would join the waitlist only" /> I would join the waitlist only</label>
+          <label class="opt"><input type="radio" name="price" value="I need to see a sample chapter first" /> I need to see a sample chapter first</label>
+          <label class="opt"><input type="radio" name="price" value="$29 is too high for me" /> $29 is too high for me</label>
+        </fieldset>
+
+        <button class="btn" type="submit" id="submit-btn">Join the waitlist</button>
+        <p class="form-error" id="form-error" role="alert">Please add your email and answer each question, then try again.</p>
+        <p class="privacy">One decision email after 20 December. No weekly newsletter.</p>
+        <p class="fallback">Form not loading? <a href="https://docs.google.com/forms/d/e/1FAIpQLSdm7nwtu9S6NqVLsOqCNbrdkwczg0SFDoRvXnDi-toZHZuP-A/viewform?usp=header" target="_blank" rel="noopener">Open the waitlist form</a></p>
+      </form>
+    </div>
+
+    <div id="thankyou" aria-live="polite">
+      <h2>Thank you. You are on the waitlist.</h2>
+      <p>The build decision happens on 20 December 2026. One decision email after 20 December. No weekly newsletter.</p>
+      <div class="outline">
+        <h3>Sample chapter outline: Chapter 4, One Hero, Five Variations</h3>
+        <ul>
+          <li>Turn the hero into a master file: fixed elements locked, flexible elements grouped</li>
+          <li>Build order: which layer changes first for each angle</li>
+          <li>The five-variation recipe, each variation with a one-line test question</li>
+          <li>Consistency guardrails: type scale, color discipline, product treatment</li>
+          <li>Reuse before rebuild: check existing groups before making new layers</li>
+        </ul>
+      </div>
+      <div id="pain-block">
+        <label class="q" for="headache">What is your biggest variation headache right now?</label>
+        <div class="pain-row">
+          <input type="text" id="headache" name="headache" autocomplete="off" placeholder="One line is enough" />
+          <button class="btn" type="button" id="pain-btn">Add my answer</button>
+        </div>
+        <p class="confirm" id="pain-confirm">Added. Thank you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">FAQ</h2>
+    <details>
+      <summary>Is this a template pack?</summary>
+      <p>No. It is a 7-chapter system plus layered PSD starter files that follow the system.</p>
+    </details>
+    <details>
+      <summary>Will this improve my ad results?</summary>
+      <p>No honest design book can promise that. This system makes your variations distinct enough that your tests can actually teach you something. Results depend on your product, offer and media buying.</p>
+    </details>
+    <details>
+      <summary>Do I need Photoshop?</summary>
+      <p>Yes. The starter files are layered PSDs built around Smart Objects and artboards.</p>
+    </details>
+    <details>
+      <summary>When does it launch?</summary>
+      <p>The build decision happens on 20 December 2026, based on waitlist response. If the decision is go, waitlist members get the first step before any public launch.</p>
+    </details>
+    <details>
+      <summary>What will you email me?</summary>
+      <p>One decision email after 20 December, and launch news if the product is built. No weekly newsletter.</p>
+    </details>
+  </section>
+
+  <footer>
+    <p>By Jahirul Islam, graphic designer. Photoshop and Illustrator. No payment is taken today.</p>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  var ENDPOINT = "https://docs.google.com/forms/d/e/1FAIpQLSdm7nwtu9S6NqVLsOqCNbrdkwczg0SFDoRvXnDi-toZHZuP-A/formResponse";
+  var FIELDS = {
+    email: "entry.637705737",
+    tool: "entry.1477180980",
+    role: "entry.681762899",
+    frequency: "entry.793031356",
+    price: "entry.970723202",
+    headache: "entry.290712151",
+    source: "entry.1660362390"
+  };
+
+  function sourceTag() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var src = (params.get("src") || "").trim();
+      return src || "direct";
+    } catch (e) {
+      return "direct";
+    }
+  }
+
+  function postAnswers(answers) {
+    var data = new FormData();
+    data.append(FIELDS.email, answers.email);
+    data.append(FIELDS.tool, answers.tool);
+    data.append(FIELDS.role, answers.role);
+    data.append(FIELDS.frequency, answers.frequency);
+    data.append(FIELDS.price, answers.price);
+    data.append(FIELDS.source, answers.source);
+    if (answers.headache) data.append(FIELDS.headache, answers.headache);
+    return fetch(ENDPOINT, { method: "POST", mode: "no-cors", body: data }).catch(function () {});
+  }
+
+  function picked(form, name) {
+    var el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : "";
+  }
+
+  var form = document.getElementById("waitlist-form");
+  var saved = null;
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var email = document.getElementById("email").value.trim();
+    var answers = {
+      email: email,
+      tool: picked(form, "tool"),
+      role: picked(form, "role"),
+      frequency: picked(form, "frequency"),
+      price: picked(form, "price"),
+      source: sourceTag()
+    };
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if (!emailOk || !answers.tool || !answers.role || !answers.frequency || !answers.price) {
+      document.getElementById("form-error").style.display = "block";
+      return;
+    }
+    document.getElementById("form-error").style.display = "none";
+    saved = answers;
+    postAnswers(answers);
+    document.getElementById("form-view").style.display = "none";
+    var ty = document.getElementById("thankyou");
+    ty.classList.add("show");
+    ty.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  document.getElementById("pain-btn").addEventListener("click", function () {
+    if (!saved) return;
+    var text = document.getElementById("headache").value.trim();
+    var again = {
+      email: saved.email,
+      tool: saved.tool,
+      role: saved.role,
+      frequency: saved.frequency,
+      price: saved.price,
+      source: saved.source,
+      headache: text
+    };
+    postAnswers(again);
+    document.getElementById("pain-confirm").classList.add("show");
+    document.getElementById("pain-btn").disabled = true;
+    document.getElementById("headache").disabled = true;
+  });
+})();
+</script>
+</body>
+</html>
